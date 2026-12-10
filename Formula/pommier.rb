@@ -30,7 +30,9 @@ class Pommier < Formula
     # sans le vrai dossier personnel, la spec part dans un ~/.fig jetable, et
     # rien ne le dit (mesuré à la 1.0.3). On le lit dans la base des comptes.
     require "etc"
-    system({ "HOME" => Etc.getpwuid.dir }, bin/"pommier", "completions", "kiro", "--install")
+    with_env(HOME: Etc.getpwuid.dir) do
+      system bin/"pommier", "completions", "kiro", "--install"
+    end
   rescue StandardError => e
     opoo "Kiro spec not installed (#{e.message}) — run: pommier completions kiro --install"
   end
