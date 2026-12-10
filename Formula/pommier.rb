@@ -26,7 +26,11 @@ class Pommier < Formula
     kiro = which("kiro-cli") || File.exist?("/Applications/Kiro CLI.app")
     return unless kiro
 
-    system bin/"pommier", "completions", "kiro", "--install"
+    # Homebrew remplace HOME par un dossier temporaire pendant ses étapes :
+    # sans le vrai dossier personnel, la spec part dans un ~/.fig jetable, et
+    # rien ne le dit (mesuré à la 1.0.3). On le lit dans la base des comptes.
+    require "etc"
+    system({ "HOME" => Etc.getpwuid.dir }, bin/"pommier", "completions", "kiro", "--install")
   rescue StandardError => e
     opoo "Kiro spec not installed (#{e.message}) — run: pommier completions kiro --install"
   end
