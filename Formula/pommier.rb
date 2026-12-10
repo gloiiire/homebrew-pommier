@@ -6,8 +6,8 @@ class Pommier < Formula
   # Le tag ET la révision : un tag git se déplace (`git tag -f`), le hash du
   # commit non. Homebrew vérifie que l'un pointe toujours sur l'autre.
   url "https://github.com/gloiiire/pommier.git",
-      tag:      "v1.0.3",
-      revision: "2ead7f714ccc75dc4bd848b2577a34c4a5df2bb3"
+      tag:      "v1.0.4",
+      revision: "1c8d2a1f5acbb7eb114bb87f371b2aae6b762402"
   license "MIT"
   head "https://github.com/gloiiire/pommier.git", branch: "main"
 
