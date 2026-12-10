@@ -18,25 +18,6 @@ class Pommier < Formula
     generate_completions_from_executable(bin/"pommier", "completions")
   end
 
-  # La liste déroulante de Kiro (l'autocomplétion d'Amazon, héritière de Fig)
-  # lit `~/.fig/autocomplete/build/pommier.js`, pas les complétions de zsh.
-  # On la réécrit à chaque installation ou mise à jour, quand Kiro est là, pour
-  # qu'elle ne retarde jamais sur les commandes. Un échec n'empêche rien.
-  def post_install
-    kiro = which("kiro-cli") || File.exist?("/Applications/Kiro CLI.app")
-    return unless kiro
-
-    # Homebrew remplace HOME par un dossier temporaire pendant ses étapes :
-    # sans le vrai dossier personnel, la spec part dans un ~/.fig jetable, et
-    # rien ne le dit (mesuré à la 1.0.3). On le lit dans la base des comptes.
-    require "etc"
-    with_env(HOME: Etc.getpwuid.dir) do
-      system bin/"pommier", "completions", "kiro", "--install"
-    end
-  rescue StandardError => e
-    opoo "Kiro spec not installed (#{e.message}) — run: pommier completions kiro --install"
-  end
-
   def caveats
     <<~EOS
       Import your App Store Connect API key, then check it:
@@ -45,8 +26,8 @@ class Pommier < Formula
         pommier config app com.example.App
         pommier config check
 
-      Kiro (Amazon) autocomplete — installed automatically when Kiro is
-      present; otherwise, or to refresh it:
+      Kiro (Amazon) autocomplete — install the spec once; pommier keeps it
+      up to date by itself after every upgrade:
         pommier completions kiro --install
     EOS
   end
